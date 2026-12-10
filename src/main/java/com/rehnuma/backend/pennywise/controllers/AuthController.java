@@ -1,5 +1,6 @@
 package com.rehnuma.backend.pennywise.controllers;
 
+import com.rehnuma.backend.pennywise.annotation.LogActivity;
 import com.rehnuma.backend.pennywise.dto.AuthResponse;
 import com.rehnuma.backend.pennywise.dto.LoginRequest;
 import com.rehnuma.backend.pennywise.dto.RegistrationRequest;
@@ -25,12 +26,14 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
+
     public AuthController(UserService userService, AuthenticationManager authenticationManager, JwtService jwtService) {
         this.userService = userService;
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
     }
 
+    @LogActivity
     @PostMapping("/sign-up")
     ResponseEntity<User> signUp(@RequestBody @Valid RegistrationRequest request) {
 
