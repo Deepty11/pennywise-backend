@@ -8,6 +8,10 @@ import org.springframework.stereotype.Component;
 @Aspect     // tells spring, this class maintains AOP rules
 @Component //tells spring, treat this class as a bean
 public class LoggingAspect {
+ //   @Around("@annotation(com.rehnuma.backend.pennywise.annotation.LogActivity)")
+//  │          │
+//  │          └── Pointcut Expression (The WHERE: "any method with @LogActivity")
+//  └───────────── Advice Type (The WHEN: "run before and after the method")
     // "Around" means: wrap around any method that has the @LogActivity sticker
     @Around("@annotation(com.rehnuma.backend.pennywise.annotation.LogActivity)")
     public Object logMethod(ProceedingJoinPoint joinPoint) throws Throwable {

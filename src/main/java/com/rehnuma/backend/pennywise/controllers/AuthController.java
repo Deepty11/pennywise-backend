@@ -36,8 +36,6 @@ public class AuthController {
     @LogActivity
     @PostMapping("/sign-up")
     ResponseEntity<User> signUp(@RequestBody @Valid RegistrationRequest request) {
-
-
         User savedUser = userService.save(request);
         return ResponseEntity.ok(savedUser);
     }

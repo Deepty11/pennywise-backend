@@ -6,8 +6,10 @@ import com.rehnuma.backend.pennywise.model.Role;
 import com.rehnuma.backend.pennywise.model.User;
 import com.rehnuma.backend.pennywise.repository.UserRepository;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -43,9 +45,13 @@ public class UserService {
                 request.lastName(),
                 request.username(),
                 request.email(),
-                request.password(),
+                new BCryptPasswordEncoder().encode(request.password()),
                 Role.ROLE_USER);
 
         return userRepository.save(user);
+    }
+
+    public List<User> findAll() {
+        return userRepository.findAll();
     }
 }
