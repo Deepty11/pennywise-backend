@@ -1,6 +1,8 @@
 package com.rehnuma.backend.pennywise.model;
 
+import com.rehnuma.backend.pennywise.enums.Role;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -21,27 +23,37 @@ import java.util.List;
 public class User implements UserDetails {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
 
+    @NotBlank(message = "First name is required")
     @Column(nullable = false)
     private String firstName;
 
+    @NotBlank(message = "Last name is required")
     @Column(nullable = false)
     private String lastName;
 
+    @NotBlank(message = "Username is required")
     @Column(nullable = false, unique = true)
     private String username;
 
     @Column(nullable = false, unique = true)
     private String email;
 
+    @NotBlank(message = "Password is required")
     @Column(nullable = false)
     private String password;
 
-
     @Enumerated(EnumType.STRING)
     private Role role = Role.ROLE_USER;
+
+    @Transient
+    private String fullName;
+
+    public String getFullName() {
+        return this.firstName + " " + this.lastName;
+    }
 
     public User(String firstName, String lastName, String username, String email, String password) {
         this.firstName = firstName;

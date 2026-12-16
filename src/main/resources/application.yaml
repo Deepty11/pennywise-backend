@@ -21,6 +21,9 @@ spring:
     config:
       import:
         - optional:file:.env[.properties]
+    jackson:
+      mapper:
+        accept-case-insensitive-values: true
 
 jwt:
   secret: ${JWT_SECRET}
