@@ -18,7 +18,10 @@ public record TransactionDTO(
         String title,
 
         @NotNull(message = "Create date is required")
-        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy hh:mm a", locale = "en")
+        @JsonFormat(
+                shape = JsonFormat.Shape.STRING,
+                pattern = "dd/MM/yyyy hh:mm a",
+                locale = "en")
         LocalDateTime createDate,
 
         @NotNull(message = "Transaction type is required")
